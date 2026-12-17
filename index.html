@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanwariya Photography Studio – Sikar, Rajasthan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    body { background: #09090b; color: #f4f4f5; font-family: system-ui, -apple-system, sans-serif; }
+    .gold { color: #d6b36c; }
+    .bg-gold { background-color: #d6b36c; color: #09090b; }
+    .bg-gold:hover { background-color: #c29e56; }
+    .border-gold { border-color: #d6b36c; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Auspicious Top Strip -->
+  <div class="bg-zinc-950 border-b border-zinc-800 px-4 py-2 text-xs flex justify-between items-center max-w-6xl mx-auto">
+    <span class="gold font-medium">!! हर हर महादेव !!</span>
+    <span class="text-zinc-400 hidden sm:inline">Sanwariya Photography Studio • Sikar, Rajasthan</span>
+    <span class="gold font-medium">!! जय माँ करणी !!</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center font-bold border-2 border-[#d6b36c]">
+          SP
+        </div>
+        <div>
+          <div class="font-bold text-base leading-tight">Sanwariya Photography Studio</div>
+          <div class="text-xs text-zinc-400">Sikar, Rajasthan • Nitu Kumar</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="#event-portal" class="hover:text-[#d6b36c]">Event & QR Portal</a>
+        <a href="#contact" class="hover:text-[#d6b36c]">Contact</a>
+        <a href="#event-portal" class="bg-gold px-4 py-1.5 rounded-lg font-semibold">Create Event</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="max-w-6xl mx-auto px-4 py-14 text-center">
+    <p class="text-xs uppercase tracking-widest gold mb-2">Wedding • Pre-Wedding • Events • Cinematic Films</p>
+    <h1 class="text-3xl md:text-5xl font-bold leading-tight">
+      Capturing Timeless <span class="gold italic">Memories</span> in Sikar & Across Rajasthan
+    </h1>
+    <p class="text-zinc-400 max-w-2xl mx-auto mt-4 text-sm md:text-base">
+      Create wedding events, generate QR codes for guests, upload photos, and share galleries with Full Access, AI Face Scan, and PIN Album Selection.
+    </p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <a href="#event-portal" class="bg-gold px-6 py-3 rounded-lg font-semibold text-sm">
+        Open Event & QR Portal
+      </a>
+      <a href="#contact" class="px-6 py-3 rounded-lg border border-zinc-700 hover:border-[#d6b36c] text-sm">
+        Book Your Date
+      </a>
+    </div>
+  </section>
+
+  <!-- Event Portal Section -->
+  <section id="event-portal" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 md:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+        <div>
+          <span class="text-xs uppercase tracking-wider gold">Live Event System</span>
+          <h2 class="text-2xl font-bold mt-1">Event Creation, QR Code & 3-Option Guest Access</h2>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-create" onclick="showPanel('create')" class="bg-gold px-4 py-2 rounded-lg text-sm font-semibold">
+            1. Create Event & QR
+          </button>
+          <button id="btn-upload" onclick="showPanel('upload')" class="bg-zinc-800 px-4 py-2 rounded-lg text-sm">
+            2. Upload Photos
+          </button>
+          <button id="btn-guest" onclick="showPanel('guest')" class="bg-zinc-800 px-4 py-2 rounded-lg text-sm">
+            3. Guest 3 Options
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Create Event & QR -->
+      <div id="panel-create" class="space-y-5">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Shaadi / Event Name</label>
+            <input id="evName" type="text" placeholder="e.g. Vikash & Pooja Wedding"
+              class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Event Date</label>
+            <input id="evDate" type="date"
+              class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Album Selection PIN</label>
+            <input id="evPin" type="text" placeholder="e.g. 2026"
+              class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Guest Options</label>
+            <select id="evMode" class="w-full bg-zinc-950 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-white">
+              <option value="all">All 3 Options Enabled</option>
+              <option value="face">AI Face Scan Only</option>
+              <option value="full">Full Gallery Only</option>
+            </select>
+          </div>
+        </div>
+
+        <button onclick="saveEventAndQR()" class="bg-gold px-6 py-2.5 rounded-lg text-sm font-semibold">
+          Save Event & Generate QR Code
+        </button>
+
+        <div id="qrResult" class="hidden bg-zinc-950 border border-zinc-800 rounded-xl p-5 flex flex-col sm:flex-row items-center gap-6">
+          <div id="qrBox" class="bg-white p-3 rounded-lg"></div>
+          <div class="space-y-2 text-center sm:text-left">
+            <h3 id="qrEventTitle" class="text-lg font-bold gold"></h3>
+            <p class="text-xs text-zinc-400">Shaadi ke gate, banner ya card par is QR code ko lagayein.</p>
+            <p id="qrEventUrl" class="text-xs text-zinc-500 break-all"></p>
+            <button onclick="window.print()" class="mt-2 px-4 py-1.5 rounded-lg border border-gold text-xs gold">
+              Print QR Page
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Upload Photos -->
+      <div id="panel-upload" class="hidden space-y-4">
+        <p class="text-sm text-zinc-400">
+          Camera / laptop / phone se photos select karke event gallery mein add karein. (Real camera-to-cloud FTP & AI face matching ke liye backend connect karna hoga.)
+        </p>
+        <div class="border-2 border-dashed border-zinc-700 rounded-xl p-8 text-center">
+          <input id="photoFiles" type="file" multiple accept="image/*" class="hidden" onchange="addPhotos(this.files)" />
+          <button onclick="document.getElementById('photoFiles').click()" class="bg-gold px-6 py-2.5 rounded-lg text-sm font-semibold">
+            Select Photos to Upload
+          </button>
+        </div>
+        <div id="photoGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+      </div>
+
+      <!-- Panel 3: Guest 3 Options -->
+      <div id="panel-guest" class="hidden space-y-5">
+        <div class="text-center">
+          <h3 id="activeEventHeading" class="text-xl font-bold gold">Active Event Gallery</h3>
+          <p class="text-xs text-zinc-400 mt-1">QR scan karne ke baad guests ko ye 3 options milenge</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs text-zinc-500 uppercase">Option 1</span>
+              <h4 class="text-base font-bold mt-1">Full Gallery Access</h4>
+              <p class="text-xs text-zinc-400 mt-2">Poori shaadi ki sabhi photos ek saath dekhein aur share karein.</p>
+            </div>
+            <button onclick="openFullView()" class="mt-4 w-full py-2 rounded-lg border border-zinc-700 hover:border-[#d6b36c] text-xs">
+              View Full Gallery
+            </button>
+          </div>
+
+          <div class="bg-zinc-950 border border-gold rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs gold uppercase">Option 2 • AI Face Scan</span>
+              <h4 class="text-base font-bold mt-1">Selfie Face Search</h4>
+              <p class="text-xs text-zinc-400 mt-2">Apni selfie lein aur apni photos turant dhoondhein.</p>
+            </div>
+            <input id="selfieCam" type="file" accept="image/*" capture="user" class="hidden" onchange="runSelfieDemo()" />
+            <button onclick="document.getElementById('selfieCam').click()" class="mt-4 w-full py-2 rounded-lg bg-gold text-xs font-semibold">
+              Take Selfie to Scan
+            </button>
+          </div>
+
+          <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs text-zinc-500 uppercase">Option 3</span>
+              <h4 class="text-base font-bold mt-1">Album Selection (PIN)</h4>
+              <p class="text-xs text-zinc-400 mt-2">PIN daal kar album ke liye pasandida photos select karein.</p>
+            </div>
+            <button onclick="verifyPin()" class="mt-4 w-full py-2 rounded-lg border border-zinc-700 hover:border-[#d6b36c] text-xs">
+              Enter PIN for Selection
+            </button>
+          </div>
+        </div>
+
+        <div id="guestNotice" class="hidden p-4 rounded-xl bg-zinc-950 border border-gold text-xs gold text-center"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact" class="border-t border-zinc-800 bg-zinc-950 mt-12 py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-sm text-zinc-400">
+      <div>
+        <div class="font-bold text-white">Sanwariya Photography Studio • Sikar, Rajasthan - 332001</div>
+        <div class="text-xs mt-1">Nitu Kumar • +91 9145876029, +91 9351076029 • sanwariyaphotography@gmail.com</div>
+      </div>
+      <div class="text-xs">
+        Instagram: @sanwariya_photography_sikar • YouTube: @sanwariya photography sikar
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let eventData = JSON.parse(localStorage.getItem('sp_event_data') || 'null');
+    let galleryImages = [];
+
+    function showPanel(name) {
+      ['create', 'upload', 'guest'].forEach(p => {
+        document.getElementById('panel-' + p).classList.toggle('hidden', p !== name);
+        const btn = document.getElementById('btn-' + p);
+        btn.className = p === name ? 'bg-gold px-4 py-2 rounded-lg text-sm font-semibold' : 'bg-zinc-800 px-4 py-2 rounded-lg text-sm';
+      });
+      if (name === 'guest' && eventData) {
+        document.getElementById('activeEventHeading').innerText = eventData.name + (eventData.date ? ' • ' + eventData.date : '');
+      }
+    }
+
+    function saveEventAndQR() {
+      const name = document.getElementById('evName').value.trim();
+      const date = document.getElementById('evDate').value;
+      const pin = document.getElementById('evPin').value.trim() || '1234';
+      const mode = document.getElementById('evMode').value;
+      if (!name) return alert('Kripya event ka naam daalein.');
+
+      const id = 'evt-' + Date.now();
+      eventData = { id, name, date, pin, mode };
+      localStorage.setItem('sp_event_data', JSON.stringify(eventData));
+
+      const url = window.location.origin + window.location.pathname + '?event=' + id;
+      document.getElementById('qrResult').classList.remove('hidden');
+      document.getElementById('qrEventTitle').innerText = name;
+      document.getElementById('qrEventUrl').innerText = url;
+
+      const box = document.getElementById('qrBox');
+      box.innerHTML = '';
+      new QRCode(box, { text: url, width: 148, height: 148 });
+    }
+
+    function addPhotos(files) {
+      const grid = document.getElementById('photoGrid');
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          galleryImages.push(e.target.result);
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.className = 'w-full h-24 object-cover rounded-lg border border-zinc-700';
+          grid.appendChild(img);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openFullView() {
+      const n = document.getElementById('guestNotice');
+      n.classList.remove('hidden');
+      n.innerText = `Full Gallery: Abhi ${galleryImages.length} photos load hain. Sabhi devices par live photos ke liye Cloud Storage jorna hoga.`;
+    }
+
+    function runSelfieDemo() {
+      const n = document.getElementById('guestNotice');
+      n.classList.remove('hidden');
+      n.innerText = 'Selfie scan shuru hui... Real AI face matching ke liye backend API / Python face recognition jorna hoga.';
+    }
+
+    function verifyPin() {
+      const entered = prompt('Album selection ke liye PIN daalein:');
+      if (eventData && entered === eventData.pin) {
+        alert('PIN verify ho gaya! Ab album photos select ki ja sakti hain.');
+      } else {
+        alert('Galat PIN! Sahi PIN daalein.');
+      }
+    }
+  </script>
+</body>
+</html>
